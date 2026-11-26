@@ -932,10 +932,10 @@ EOF
 # (zh_CN 优先, 没中文翻译的界面回落到英文, 这是正常的)
 cat > "$H/.config/plasma-localerc" <<'EOF'
 [Formats]
-LANG=zh_CN.UTF-8
+LANG=en_US.UTF-8
 
 [Translations]
-LANGUAGE=zh_CN:en_US
+LANGUAGE=en_US:en:C
 EOF
 
 # ---------------------------------------------------------------------------

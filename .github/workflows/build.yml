@@ -33,7 +33,7 @@ on:
       de_plasma_mobile:
         description: '桌面: Plasma Mobile (手机外壳, 触屏键盘 + 手机应用)'
         type: boolean
-        default: true
+        default: false
       de_plasma_desktop:
         description: '桌面: 普通 Plasma 桌面 (面板 + 开始菜单)'
         type: boolean
@@ -41,7 +41,7 @@ on:
       de_phosh:
         description: '桌面: Phosh (GNOME 手机外壳 + squeekboard 键盘 + 通话/短信)'
         type: boolean
-        default: false
+        default: true
       de_gnome:
         description: '桌面: GNOME 桌面 (gnome-shell + nautilus + 控制中心)'
         type: boolean
@@ -305,8 +305,8 @@ jobs:
             DESKTOPS="${DESKTOPS# }"
             echo ">> 复选框选择 -> DESKTOPS='$DESKTOPS'"
           else
-            DESKTOPS="plasma-mobile"
-            echo ">> 没给桌面选择 (push 触发?) -> 历史默认 DESKTOPS='plasma-mobile'"
+            DESKTOPS="phosh"
+            echo ">> 没给桌面选择 (push 触发?) -> 默认 DESKTOPS='phosh'"
           fi
           # 写进 $GITHUB_ENV: 后续所有步骤 (含 build.sh) 都会继承
           echo "DESKTOPS=$DESKTOPS" >> "$GITHUB_ENV"

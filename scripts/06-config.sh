@@ -1025,9 +1025,9 @@ mkdir -p "$ROOT/etc/profile.d"
 cat > "$ROOT/etc/profile.d/99-locale-fix.sh" <<'EOF'
 # SSH 连接时强制中文, 本地 TTY 保持英文 (TTY 无中文字体)
 if [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; then
-    export LANG=zh_CN.UTF-8
-    export LANGUAGE=zh_CN:zh
-    export LC_ALL=zh_CN.UTF-8
+    export LANG=en_US.UTF-8
+    export LANGUAGE=en_US:en:C
+    export LC_ALL=en_US.UTF-8
 fi
 EOF
 chmod 644 "$ROOT/etc/profile.d/99-locale-fix.sh"
